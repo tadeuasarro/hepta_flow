@@ -1,0 +1,9 @@
+<div class="check-sheet-row">
+  <p class="defect-name"><%= item.name %></p>
+  
+  <p class="counter-badge"><%= item.check_sheet_logs.count %></p>
+
+  <%= button_to "Log Defect", check_sheet_logs_path(check_sheet_item_id: item.id), 
+                method: :post, 
+                class: "log-defect-button" %>
+</div>

@@ -1,0 +1,172 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: tahoma, sans-serif;
+}
+
+hr {
+  margin-bottom: 20px;
+}
+
+table, thead, tbody, tr, td, th {
+  border-collapse: collapse;
+  padding: 10px;
+  border: #424649 solid 1px;
+  border-radius: 5px;
+}
+
+table {
+  margin: 0 auto;
+  border-radius: 5px;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-nav-create-button {
+  border: none;
+  display: inline-block;
+  padding: 5px 10px;
+  background-color: #157347;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.page-nav-create-button:hover {
+  background-color: #125b38;
+}
+
+.page-header-title {
+  margin: 10px;
+  font-size: 25px;
+}
+
+.page-header-description {
+  margin-bottom: 20px;
+}
+
+.page-content {
+  text-align: center;
+}
+
+.section-title {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.icon {
+  width: 25px;
+  height: 25px;
+  color: #424649;
+}
+
+.form-group {
+  padding: 20px;
+  width: 50%;
+}
+
+.form-fieldset .form-group {
+  padding: 20px;
+  width: 100%;
+}
+
+.form-fieldset {
+  width: 50%;
+  padding: 20px 0;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-group label{
+  width: 100%;
+  display: block;
+  padding: 10px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.form-group input {
+  border: grey solid 1px;
+}
+
+.form-group textarea {
+  min-width: 100%;
+  max-width: 100%;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+}
+
+.form-footer {
+  width: 50%;
+}
+
+.form-footer input[type="submit"] {
+  border: none;
+  display: inline-block;
+  padding: 12px;
+  background-color: #157347;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  width: 25%;
+}
+
+.form-footer input[type="submit"]:hover {
+  background-color: #125b38;
+  cursor: pointer;
+}
+
+.form-footer a {
+  color: #DC3545;
+  border: #DC3545 solid 1px;
+  padding: 10px;
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 5px;
+  width: 25%;
+}
+
+.form-footer a:hover {
+  background-color: #bb2d3b;
+  border: #bb2d3b solid 1px;
+  color: #fff;
+}
+
+.form-error {
+  color: #DC3545;
+  font-weight: bold;
+}
+
+.turbo-create-anchor {
+  background-color: #157347;
+  display: inline-block;
+  padding: 12px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.turbo-anchor-container {
+  text-align: center;
+}

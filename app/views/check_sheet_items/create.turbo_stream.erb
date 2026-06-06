@@ -1,0 +1,14 @@
+<%= turbo_stream.append "check-sheet-items" do %>
+  <%= turbo_frame_tag "item_#{@check_sheet_item.id}" do %>
+    <%= render "check_sheet_logs/log_defect_button", item: @check_sheet_item %>
+  <% end %>
+<% end %>
+
+
+<div class="turbo-anchor-container">
+  <%= turbo_stream.replace "new_check_sheet_item_frame" do %>
+    <%= turbo_frame_tag "new_check_sheet_item_frame" do %>
+      <%= link_to "Add Check Sheet Item", new_check_sheet_check_sheet_item_path(@check_sheet), class: "turbo-create-anchor" %>
+    <% end %>
+  <% end %>
+</div>

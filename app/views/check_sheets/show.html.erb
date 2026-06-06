@@ -1,0 +1,21 @@
+<header class="page-header">
+  <h3 class="page-header-title"><%= @check_sheet.title %></h3>
+  <p class="page-header-description"><%= @check_sheet.description %></p>
+</header>
+
+
+<div class="check-sheet-grid" id="check-sheet-items">
+  <% @check_sheet.check_sheet_items.each do |item| %>
+    <%= turbo_frame_tag "item_#{item.id}" do %>
+      <%= render "check_sheet_logs/log_defect_button", item: item %>
+    <% end %>
+  <% end %>
+</div>
+
+<hr>
+
+<div class="turbo-anchor-container">
+  <%= turbo_frame_tag "new_check_sheet_item_frame" do %>
+    <%= link_to "Add Check Sheet Item", new_check_sheet_check_sheet_item_path(@check_sheet), class: "turbo-create-anchor" %>
+  <% end %>
+</div>

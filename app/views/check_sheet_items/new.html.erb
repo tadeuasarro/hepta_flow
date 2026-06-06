@@ -1,0 +1,31 @@
+<%= turbo_frame_tag "new_check_sheet_item_frame" do %>
+	<%= form_with model: [@check_sheet, @check_sheet_item], local: true do |form| %>
+			
+		<% if @check_sheet_item.errors.any? %>
+			<div class="form-error">
+				<ul>
+					<% @check_sheet_item.errors.full_messages.each do |message| %>
+						<li><%= message %></li>
+					<% end %>
+				</ul>
+			</div>
+		<% end %>
+
+    <div class="form-container">
+      <div class="form-group">
+				<%= form.label :name, "New Category Name" %>
+				<%= form.text_field :name, placeholder: "e.g., Misalignment, Surface Scratch", autofocus: true %>
+			</div>
+
+      <footer class="form-footer">
+        <p>
+					<%= form.submit "Save Item" %>
+        </p>
+        <p>
+					<%= link_to "Cancel", check_sheet_path(@check_sheet) %>
+        </p>
+			</footer>
+		</div>
+
+	<% end %>
+<% end %>

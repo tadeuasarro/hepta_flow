@@ -1,0 +1,66 @@
+<header class="page-header">
+  <h3 class="page-header-title">Create New Check Sheet</h3>
+  <p class="page-header-description">Define a new data collection form and its specific defect categories.</p>
+</header>
+
+<main class="page-content">
+  <%= form_with model: @check_sheet, local: true do |form| %>
+    <% if @check_sheet.errors.any? %>
+      <div class="form-error">
+        <p><%= pluralize(@check_sheet.errors.count, "error") %> prohibited this check sheet from being saved:</p>
+        <ul>
+          <% @check_sheet.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-container">
+      <div class="form-group">
+        <p>
+          <%= form.label :title, "Check Sheet Title" %>
+        </p>
+        <p>
+          <%= form.text_field :title, placeholder: "e.g., Assembly Line 3 Paint Defects" %>
+        </p>
+      </div>
+
+      <div class="form-group">
+        <p>
+          <%= form.label :description, "Description / Instructions" %>
+        </p>
+        <p>
+          <%= form.text_area :description, placeholder: "Describe the scope of this collection sheet..." %>
+        </p>
+      </div>
+
+      <fieldset class="form-fieldset">
+        <legend>Defect Categories (Items to Track)</legend>
+        <p>Enter the names of the specific items or problems you want operators to count.</p>
+        
+        <div class="form-group">
+          <%= form.fields_for :check_sheet_items do |item_form| %>
+            <div>
+              <p>
+                <%= item_form.label :name, "Category Name" %>
+              </p>
+              <p>
+                <%= item_form.text_field :name, placeholder: "e.g., Scratches, Dents, Cracks" %>
+              </p>
+            </div>
+          <% end %>
+        </div>
+      </fieldset>
+
+      <footer class="form-footer">
+        <p>
+          <%= form.submit "Create Check Sheet" %>
+        </p>
+        <p>
+          <%= link_to "Cancel", check_sheets_path %>
+        </p>
+      </footer>
+    </div>
+  <% end %>
+</main>

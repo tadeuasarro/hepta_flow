@@ -1,0 +1,51 @@
+<header class="page-header">
+  <h3 class="page-header-title">Check Sheets</h3>
+  <p class="page-header-description">Create or manage your Check Sheets</p>
+
+  <nav class="page-nav">
+    <%= link_to "Add Check Sheet", new_check_sheet_path, class: "page-nav-create-button" %>
+  </nav>
+</header>
+
+<main class="page-content">
+  <section>
+    <h4 class="section-title">Active Check Sheets</h4>
+    
+    <div>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Tracked Items</th>
+            <th>Total Logs</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @check_sheets.each do |check_sheet| %>
+            <tr>
+              <td>
+                <%= check_sheet.title %>
+              </td>
+              <td>
+                <%= check_sheet.description %>
+              </td>
+              <td>
+                <%= check_sheet.check_sheet_items.count %> categories
+              </td>
+              <td>
+                <%= check_sheet.check_sheet_logs.count %> entries
+              </td>
+              <td>
+                <%= link_to check_sheet_path(check_sheet) do %>
+                  <%= render "layouts/icons/magnifying_glass" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
