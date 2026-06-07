@@ -1,0 +1,26 @@
+<% categories = @pareto_distribution.categories %>
+<% frequencies = @pareto_distribution.frequencies %>
+<% cumulative_percentages = @pareto_distribution.cumulative_percentages %>
+
+<header class="page-header">
+  <h3 class="page-header-title">Check Sheets</h3>
+  <p class="page-header-description">Create or manage your Check Sheets</p>
+</header>
+
+
+
+<main class="page-content">
+  <section>
+    <h4 class="section-title">Active Check Sheets</h4>
+
+    <div class="pareto-chart-container">
+      <div class="pareto-chart">
+        <canvas data-controller="pareto-chart"
+          data-pareto-chart-categories-value="<%= categories %>"
+          data-pareto-chart-frequencies-value="<%= frequencies %>"
+          data-pareto-chart-percentages-value="<%= cumulative_percentages %>">
+        </canvas>
+      </div>
+    </div>
+  </section>
+</main>
